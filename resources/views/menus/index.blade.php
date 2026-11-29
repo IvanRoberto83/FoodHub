@@ -133,7 +133,7 @@
     </div>
 
     {{-- Pagination --}}
-    <div class="d-flex justify-content-center mt-5">
+    <div class="d-flex justify-content-center mt-5 custom-pagination">
         {{ $menus->links() }}
     </div>
 </div>

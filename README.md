@@ -58,7 +58,7 @@ Catatan desain:
 - [x] Stage 2 – Database Design & Migration
 - [x] Stage 3 – Authentication & Authorization
 - [x] Stage 4 – Public Website
-- [ ] Stage 5 – Restaurant Management (Owner Area)
+- [x] Stage 5 – Restaurant Management (Owner Area)
 - [x] Stage 6 – Customer Features & Shopping Cart
 - [x] Stage 7 – Checkout & Transaction
 - [x] Stage 8 – Order Management (Status & Cancel)

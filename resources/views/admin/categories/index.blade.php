@@ -96,10 +96,14 @@
                                                 <img src="{{ $cat->image }}" id="currentImage" alt="{{ $cat->name }}" class="rounded-3 shadow-sm border" style="height: 140px; object-fit: cover;">
                                             </div>
                                             <label class="form-label fw-semibold small text-muted">Ganti Foto Baru (Opsional)</label>
-                                            <input type="file" name="image" id="menuImageInput" class="form-control rounded-3 @error('image') is-invalid @enderror" accept="image/*">
+                                            <input type="file" name="image" class="form-control rounded-3 @error('image') is-invalid @enderror" accept="image/*" data-category-image-input>
                                             @error('image')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
+                                            <div class="mt-3 d-none" data-category-image-preview>
+                                                <span class="text-muted small d-block mb-1">Preview Foto Baru:</span>
+                                                <img src="" alt="Pratinjau foto kategori baru" class="rounded-3 shadow-sm border" style="height: 140px; max-width: 100%; object-fit: cover;" data-category-image-preview-image>
+                                            </div>
                                             <label class="form-label fw-semibold small text-muted d-block mt-1">Hapus Foto</label>
                                             <div class="form-check">
                                                 <input type="checkbox" name="remove_image" value="1" class="form-check-input" id="removeCategoryImage{{ $cat->id }}">
@@ -169,4 +173,31 @@
         </div>
     </div>
 </div>
+
+<script>
+document.querySelectorAll('[data-category-image-input]').forEach(function(input) {
+    const modal = input.closest('.modal');
+    const preview = modal.querySelector('[data-category-image-preview]');
+    const previewImage = preview.querySelector('[data-category-image-preview-image]');
+    let previewUrl;
+
+    input.addEventListener('change', function() {
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        const file = input.files[0];
+        if (!file) {
+            preview.classList.add('d-none');
+            previewImage.removeAttribute('src');
+            return;
+        }
+
+        previewUrl = URL.createObjectURL(file);
+        previewImage.src = previewUrl;
+        preview.classList.remove('d-none');
+    });
+});
+</script>
 @endsection

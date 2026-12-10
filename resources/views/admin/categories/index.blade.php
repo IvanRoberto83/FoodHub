@@ -28,10 +28,21 @@
             </thead>
             <tbody>
                 @forelse($categories as $index => $cat)
+                    @php
+                        if (!$cat->image) {
+                            $catImageUrl = 'https://picsum.photos/seed/' . $cat->slug . '/100/100';
+                        } elseif (str_starts_with($cat->image, 'http://') || str_starts_with($cat->image, 'https://')) {
+                            $catImageUrl = $cat->image;
+                        } elseif (file_exists(public_path($cat->image))) {
+                            $catImageUrl = asset($cat->image);
+                        } else {
+                            $catImageUrl = asset('storage/' . $cat->image);
+                        }
+                    @endphp
                     <tr>
                         <td class="ps-4 text-muted">{{ $categories->firstItem() + $index }}</td>
                         <td>
-                            <img src="{{ $cat->image ?: 'https://picsum.photos/seed/' . $cat->slug . '/100/100' }}"
+                            <img src="{{ $catImageUrl }}"
                                  alt="{{ $cat->name }}"
                                  class="rounded-3 shadow-sm"
                                  style="width: 44px; height: 44px; object-fit: cover;">
@@ -70,8 +81,6 @@
                             </x-confirm-modal>
                         </td>
                     </tr>
-                        </td>
-                    </tr>
 
                     {{-- Modal Edit --}}
                     <div class="modal fade" id="modalEditCategory{{ $cat->id }}" tabindex="-1" aria-hidden="true">
@@ -93,7 +102,7 @@
                                             <label class="form-label fw-semibold">Ubah Foto Kategori</label>
                                             <div class="mb-2">
                                                 <label class="form-label fw-semibold small text-muted mb-1">Foto Saat Ini</label><br>
-                                                <img src="{{ $cat->image }}" id="currentImage" alt="{{ $cat->name }}" class="rounded-3 shadow-sm border" style="height: 140px; object-fit: cover;">
+                                                <img src="{{ $catImageUrl }}" alt="{{ $cat->name }}" class="rounded-3 shadow-sm border" style="height: 140px; object-fit: cover;">
                                             </div>
                                             <label class="form-label fw-semibold small text-muted">Ganti Foto Baru (Opsional)</label>
                                             <input type="file" name="image" class="form-control rounded-3 @error('image') is-invalid @enderror" accept="image/*" data-category-image-input>

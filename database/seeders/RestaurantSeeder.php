@@ -11,13 +11,13 @@ class RestaurantSeeder extends Seeder
     public function run(): void
     {
         $restaurants = [
-            ['owner1@foodhub.test', 'Warung Nusantara',   'warung-nusantara',   'Masakan rumahan khas Nusantara dengan cita rasa autentik.'],
-            ['owner2@foodhub.test', 'Ayam Geprek Mantap', 'ayam-geprek-mantap', 'Ayam geprek renyah dengan sambal level pedas pilihan.'],
-            ['owner3@foodhub.test', 'Burger Kita',        'burger-kita',        'Burger dan kentang goreng dengan bahan segar setiap hari.'],
-            ['owner4@foodhub.test', 'Kopi & Manis',       'kopi-manis',         'Kopi, minuman segar, dan dessert untuk menemani harimu.'],
+            ['owner1@foodhub.test', 'Warung Nusantara',   'warung-nusantara',   'Masakan rumahan khas Nusantara dengan cita rasa autentik.', '/images/restoran/warungnusantara.png'],
+            ['owner2@foodhub.test', 'Ayam Geprek Mantap', 'ayam-geprek-mantap', 'Ayam geprek renyah dengan sambal level pedas pilihan.',      '/images/restoran/ayamgeprek.png'],
+            ['owner3@foodhub.test', 'Burger Kita',        'burger-kita',        'Burger dan kentang goreng dengan bahan segar setiap hari.',  '/images/restoran/cheeseburger.png'],
+            ['owner4@foodhub.test', 'Kopi & Manis',       'kopi-manis',         'Kopi, minuman segar, dan dessert untuk menemani harimu.',    '/images/restoran/cafe.png'],
         ];
 
-        foreach ($restaurants as [$ownerEmail, $name, $slug, $description]) {
+        foreach ($restaurants as [$ownerEmail, $name, $slug, $description, $image]) {
             $owner = User::where('email', $ownerEmail)->first();
 
             Restaurant::create([
@@ -27,7 +27,7 @@ class RestaurantSeeder extends Seeder
                 'description' => $description,
                 'address'     => 'Jl. Raya ' . $name . ' No. ' . rand(1, 50) . ', Surabaya',
                 'phone'       => '0313' . rand(1000000, 9999999),
-                'image'       => 'https://picsum.photos/seed/resto-' . $slug . '/800/500',
+                'image'       => $image,
                 'is_open'     => true,
             ]);
         }

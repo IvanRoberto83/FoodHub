@@ -10,19 +10,19 @@ class CategorySeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            ['Nasi',      'nasi'],
-            ['Ayam',      'ayam'],
-            ['Mie',       'mie'],
-            ['Fast Food', 'fast-food'],
-            ['Minuman',   'minuman'],
-            ['Dessert',   'dessert'],
+            ['Nasi',      'nasi',      '/images/category/nasi.jpg'],
+            ['Ayam',      'ayam',      '/images/category/ayam.jpg'],
+            ['Mie',       'mie',       '/images/category/mie.jpg'],
+            ['Fast Food', 'fast-food', '/images/category/fastfood.jpg'],
+            ['Minuman',   'minuman',   '/images/category/minuman.jpg'],
+            ['Dessert',   'dessert',   '/images/category/dessert.jpg'],
         ];
 
-        foreach ($categories as [$name, $slug]) {
+        foreach ($categories as [$name, $slug, $image]) {
             Category::create([
                 'name'  => $name,
                 'slug'  => $slug,
-                'image' => 'https://picsum.photos/seed/cat-' . $slug . '/300/300',
+                'image' => $image,
             ]);
         }
     }

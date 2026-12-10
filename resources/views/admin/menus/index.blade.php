@@ -31,10 +31,21 @@
             </thead>
             <tbody>
                 @forelse($menus as $index => $item)
+                    @php
+                        if (!$item->image) {
+                            $menuImageUrl = 'https://picsum.photos/seed/' . ($item->slug ?? $item->id) . '/100/100';
+                        } elseif (str_starts_with($item->image, 'http://') || str_starts_with($item->image, 'https://')) {
+                            $menuImageUrl = $item->image;
+                        } elseif (file_exists(public_path($item->image))) {
+                            $menuImageUrl = asset($item->image);
+                        } else {
+                            $menuImageUrl = asset('storage/' . $item->image);
+                        }
+                    @endphp
                     <tr>
                         <td class="ps-4 text-muted">{{ $menus->firstItem() + $index }}</td>
                         <td>
-                            <img src="{{ $item->image }}" alt="{{ $item->name }}" class="rounded-3 shadow-sm" style="width: 50px; height: 50px; object-fit: cover;">
+                            <img src="{{ $menuImageUrl }}" alt="{{ $item->name }}" class="rounded-3 shadow-sm" style="width: 50px; height: 50px; object-fit: cover;">
                         </td>
                         <td>
                             <div class="fw-bold text-dark">{{ $item->name }}</div>

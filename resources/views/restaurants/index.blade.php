@@ -54,12 +54,22 @@
     {{-- Grid Restoran --}}
     <div class="row g-4">
         @forelse($restaurants as $resto)
+            @php
+                if (!$resto->image) {
+                    $restoImageUrl = 'https://picsum.photos/seed/resto-' . $resto->slug . '/800/500';
+                } elseif (str_starts_with($resto->image, 'http://') || str_starts_with($resto->image, 'https://')) {
+                    $restoImageUrl = $resto->image;
+                } elseif (file_exists(public_path($resto->image))) {
+                    $restoImageUrl = asset($resto->image);
+                } else {
+                    $restoImageUrl = asset('storage/' . $resto->image);
+                }
+            @endphp
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="resto-card h-100 d-flex flex-column">
                     <div class="resto-card-img-wrap">
                         <a href="{{ route('restaurants.show', $resto->slug) }}">
-                            <img src="{{ $resto->image ?? 'https://picsum.photos/seed/resto-' . $resto->slug . '/800/500' }}"
-                                 alt="{{ $resto->name }}">
+                            <img src="{{ $restoImageUrl }}" alt="{{ $resto->name }}">
                         </a>
                         @if($resto->is_open)
                             <span class="badge bg-success position-absolute top-0 start-0 m-3 rounded-pill px-3 py-2 shadow-sm">

@@ -27,7 +27,11 @@ class RestaurantSeeder extends Seeder
                 'description' => $description,
                 'address'     => 'Jl. Raya ' . $name . ' No. ' . rand(1, 50) . ', Surabaya',
                 'phone'       => '0313' . rand(1000000, 9999999),
+<<<<<<< Updated upstream
                 'image'       => $image,
+=======
+                'image'       => '/images/restaurants/' . $slug . '.jpg',
+>>>>>>> Stashed changes
                 'is_open'     => true,
             ]);
         }

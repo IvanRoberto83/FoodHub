@@ -3,17 +3,18 @@
 @section('title', 'Manajemen Kategori')
 
 @section('content')
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
-    <div>
-        <h3 class="fw-bold text-dark mb-1">Manajemen Kategori Makanan</h3>
-        <p class="text-muted small mb-0">Kelola master kategori menu makanan di FoodHub.</p>
-    </div>
+<div class="admin-page-heading">
+    <h1 class="fw-bold mb-1">Manajemen Kategori Makanan</h1>
+    <p class="text-muted small mb-0">Kelola master kategori menu makanan di FoodHub.</p>
+</div>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <button class="btn btn-primary rounded-pill px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalCreateCategory">
         <i class="bi bi-plus-lg me-1"></i> Tambah Kategori
     </button>
 </div>
 
-<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+<div class="admin-table-card overflow-hidden">
     <div class="table-responsive">
         <table class="table align-middle mb-0 table-hover">
             <thead class="table-light small text-uppercase text-secondary">
@@ -77,7 +78,7 @@
                                 icon="bi-trash-fill"
                                 icon-class="text-danger"
                                 >
-                                <p>Apakah Anda yakin ingin menghapus kategori <strong>{{ $cat->name }}</strong>? Data menu yang terkait tidak akan terhapus.</p>
+                                <p>Apakah Anda yakin ingin menghapus kategori <strong>{{ $cat->name }}</strong>? Kategori yang memiliki menu tidak dapat dihapus.</p>
                             </x-confirm-modal>
                         </td>
                     </tr>
@@ -182,6 +183,7 @@
         </div>
     </div>
 </div>
+<<<<<<< Updated upstream
 
 <script>
 document.querySelectorAll('[data-category-image-input]').forEach(function(input) {
@@ -209,4 +211,6 @@ document.querySelectorAll('[data-category-image-input]').forEach(function(input)
     });
 });
 </script>
+=======
+>>>>>>> Stashed changes
 @endsection

@@ -3,11 +3,9 @@
 @section('title', 'Manajemen Transaksi Pesanan')
 
 @section('content')
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
-    <div>
-        <h3 class="fw-bold text-dark mb-1">Manajemen Transaksi Pesanan</h3>
-        <p class="text-muted small mb-0">Pantau pesanan masuk dan ubah status operasional.</p>
-    </div>
+<div class="admin-page-heading">
+    <h1 class="fw-bold mb-1">Manajemen Transaksi Pesanan</h1>
+    <p class="text-muted small mb-0">Pantau pesanan masuk dan ubah status operasional.</p>
 </div>
 
 {{-- Filter Status Tabs --}}
@@ -29,7 +27,7 @@
     </a>
 </div>
 
-<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+<div class="admin-table-card overflow-hidden">
     <div class="table-responsive">
         <table class="table align-middle mb-0 table-hover">
             <thead class="table-light small text-uppercase text-secondary">

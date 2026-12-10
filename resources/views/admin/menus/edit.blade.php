@@ -3,17 +3,14 @@
 @section('title', 'Edit Menu ' . $menu->name)
 
 @section('content')
-<div class="mb-4">
-    <a href="{{ route('admin.menus.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill mb-2">
-        <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar Menu
-    </a>
-    <h3 class="fw-bold text-dark mb-1">Edit Menu: {{ $menu->name }}</h3>
-    <p class="text-muted small">Perbarui data hidangan makanan.</p>
+<div class="admin-page-heading">
+    <h1 class="fw-bold mb-1">Edit Menu: {{ $menu->name }}</h1>
+    <p class="text-muted small mb-0">Perbarui data hidangan makanan.</p>
 </div>
 
 <div class="row">
     <div class="col-12 col-lg-8">
-        <div class="card border-0 shadow-sm rounded-4 p-4">
+        <div class="admin-table-card p-4">
             <form action="{{ route('admin.menus.update', $menu) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')

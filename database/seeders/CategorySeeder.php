@@ -22,7 +22,11 @@ class CategorySeeder extends Seeder
             Category::create([
                 'name'  => $name,
                 'slug'  => $slug,
+<<<<<<< Updated upstream
                 'image' => $image,
+=======
+                'image' => '/images/categories/' . $slug . '.jpg',
+>>>>>>> Stashed changes
             ]);
         }
     }

@@ -72,7 +72,7 @@
 </div>
 
 {{-- Tabel Transaksi Terkini --}}
-<div class="card admin-table-card overflow-hidden">
+<div class="admin-table-card overflow-hidden">
     <div class="card-header bg-white py-3 px-4 d-flex justify-content-between align-items-center">
         <h5 class="fw-bold text-dark mb-0">Pesanan Masuk Terkini</h5>
         <a href="{{ route('admin.orders.index') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">

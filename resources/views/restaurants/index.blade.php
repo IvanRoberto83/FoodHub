@@ -29,6 +29,7 @@
                                class="btn btn-link text-muted text-decoration-none">
                                 <i class="bi bi-x-circle-fill"></i>
                             </a>
+                            
                         @endif
                         <button type="submit" class="btn btn-primary rounded-pill px-4">Cari</button>
                     </div>

@@ -41,11 +41,7 @@ class MenuSeeder extends Seeder
                 'name'          => $name,
                 'description'   => $desc,
                 'price'         => $price,
-<<<<<<< Updated upstream
                 'image'         => $image,
-=======
-                'image'         => '/images/menus/' . Str::slug($name) . '.jpg',
->>>>>>> Stashed changes
                 'stock'         => $available ? 50 : 0,
                 'is_available'  => $available,
             ]);

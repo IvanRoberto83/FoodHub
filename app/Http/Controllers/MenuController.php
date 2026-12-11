@@ -16,7 +16,8 @@ class MenuController extends Controller
         $categories = Category::withCount('menus')->get();
 
         $menus = Menu::with(['category', 'restaurant'])
-            ->where('is_available', true)
+            ->where('is_available', true) 
+            
             ->when($search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")

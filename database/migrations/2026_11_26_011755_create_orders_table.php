@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->string('order_code')->unique();      
+            $table->string('order_code', 50)->unique();      
 
             $table->foreignId('user_id')->constrained()->restrictOnDelete();
             $table->foreignId('restaurant_id')->constrained()->restrictOnDelete();

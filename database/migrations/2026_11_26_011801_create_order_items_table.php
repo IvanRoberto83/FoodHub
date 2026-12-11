@@ -17,7 +17,7 @@ return new class extends Migration
 
             $table->foreignId('menu_id')->nullable()->constrained()->nullOnDelete();
 
-            $table->string('menu_name');
+            $table->string('menu_name', 100);
             $table->unsignedInteger('price');
             $table->unsignedInteger('quantity');
             $table->unsignedInteger('subtotal');    

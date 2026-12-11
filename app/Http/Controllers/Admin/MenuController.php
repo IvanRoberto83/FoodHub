@@ -38,7 +38,7 @@ class MenuController extends Controller
             'description'   => ['nullable', 'string'],
             'price'         => ['required', 'integer', 'min:0'],
             'stock'         => ['required', 'integer', 'min:0'],
-            'image'         => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'image'         => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp'],
             'is_available'  => ['nullable', 'boolean'],
         ]);
 

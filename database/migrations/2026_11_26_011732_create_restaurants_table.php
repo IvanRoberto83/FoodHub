@@ -16,12 +16,12 @@ return new class extends Migration
 
             $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
 
-            $table->string('name');
-            $table->string('slug')->unique();
+            $table->string('name', 100);
+            $table->string('slug', 100)->unique();
             $table->text('description')->nullable();
             $table->text('address');
             $table->string('phone', 20)->nullable();
-            $table->string('image')->nullable();
+            $table->string('image', 255)->nullable();
             $table->boolean('is_open')->default(true);   
             $table->timestamps();
         });

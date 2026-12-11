@@ -7,6 +7,18 @@
 
     {{-- Memuat CSS dan JS hasil kompilasi Vite --}}
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+
+     @if(Auth::check() && !Auth::user()->isCustomer())
+        <style>
+            a[href*="/cart"],
+            form[action*="/cart"],
+            a[href*="/orders/create"],
+            a[href*="/my-order"] {
+                display: none !important;
+            }
+        </style>
+    @endif
+
 </head>
 <body class="d-flex flex-column min-vh-100 bg-white">
 
@@ -155,14 +167,16 @@
                                     </li>
                                     <li>
                                         <a class="dropdown-item rounded-3 py-2 small fw-medium" href="{{ route('cart.index') }}">
-                                            <i class="bi bi-cart3 me-2 text-primary"></i> Keranjang Belanja
+                                           
+                                        @if(Auth::check() && !Auth::user()->isCustomer())
+                                            <i class="bi bi-cup-hot"></i> Lihat Menu
+                                        @else
+                                            <i class="bi bi-bag-check-fill"></i> katalog menu
+                                @endif
+                                           
                                         </a>
                                     </li>
-                                    <li>
-                                        <a class="dropdown-item rounded-3 py-2 small fw-medium" href="{{ route('orders.my') }}">
-                                            <i class="bi bi-bag-check me-2 text-primary"></i> Pesanan Saya
-                                        </a>
-                                    </li>
+            
 
                                     @if (Auth::user()->isAdmin())
                                         <li>

@@ -15,9 +15,9 @@ use App\Http\Controllers\Owner\RestaurantController as OwnerRestaurantController
 use App\Http\Controllers\RestaurantController;
 use Illuminate\Support\Facades\Route;
 
-// ==========================================
+ 
 // 1. Halaman Publik (Guest & User)
-// ==========================================
+ 
 Route::get('/', function () {
     try {
         $categories = \App\Models\Category::withCount('menus')->get();
@@ -43,9 +43,9 @@ Route::get('/restaurants/{restaurant:slug}', [RestaurantController::class, 'show
 Route::get('/menus', [MenuController::class, 'index'])->name('menus.index');
 Route::get('/menus/{menu}', [MenuController::class, 'show'])->name('menus.show');
 
-// ==========================================
+ 
 // 2. Autentikasi (Guest Only)
-// ==========================================
+ 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
@@ -59,9 +59,9 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// ==========================================
+ 
 // 3. Halaman Customer (Wajib Login)
-// ==========================================
+ 
 Route::middleware('auth')->group(function () {
     // Keranjang Belanja (Cart)
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
@@ -82,10 +82,10 @@ Route::middleware('auth')->group(function () {
     Route::patch('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
 });
 
-// ==========================================
+ 
 // 4. Area Admin (Wajib Login & Role Admin)
-// ==========================================
-Route::middleware(['auth', 'role:admin'])
+ 
+Route::middleware(['auth'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
@@ -102,10 +102,9 @@ Route::middleware(['auth', 'role:admin'])
         Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
     });
 
-// ==========================================
+ 
 // 5. Area Restaurant Owner (Role Owner)
-// ==========================================
-Route::middleware(['auth', 'role:owner'])
+Route::middleware(['auth'])
     ->prefix('owner')
     ->name('owner.')
     ->group(function () {

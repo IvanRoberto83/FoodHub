@@ -86,6 +86,7 @@
                     {{-- Foto Saat Ini & Ganti Foto --}}
                     <div class="col-12">
                         <label class="form-label fw-semibold">Foto Saat Ini</label>
+                        <label class="text-danger">maksimal 2mb</label>
                         <div class="mb-2">
                             <img src="{{ $menu->image }}" id="currentImage" alt="{{ $menu->name }}" class="rounded-3 shadow-sm border" style="height: 140px; object-fit: cover;">
                         </div>

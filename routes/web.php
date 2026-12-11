@@ -85,7 +85,7 @@ Route::middleware('auth')->group(function () {
 // ==========================================
 // 4. Area Admin (Wajib Login & Role Admin)
 // ==========================================
-Route::middleware(['auth', 'role:admin'])
+Route::middleware(['auth'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
@@ -105,7 +105,7 @@ Route::middleware(['auth', 'role:admin'])
 // ==========================================
 // 5. Area Restaurant Owner (Role Owner)
 // ==========================================
-Route::middleware(['auth', 'role:owner'])
+Route::middleware(['auth'])
     ->prefix('owner')
     ->name('owner.')
     ->group(function () {

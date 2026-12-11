@@ -9,7 +9,11 @@
             <h2 class="h3 fw-bold text-dark mb-1">Keranjang Belanja</h2>
             <p class="text-muted small mb-0">Periksa makanan pilihanmu sebelum melakukan pembayaran.</p>
         </div>
-        <a href="{{ route('menus.index') }}" class="btn btn-outline-primary btn-pill">
+        @php
+            $cartRestaurant = $cart?->restaurant ?? $cart?->items?->first()?->menu?->restaurant;
+        @endphp
+
+        <a href="{{ $cartRestaurant ? route('restaurants.show', $cartRestaurant) : route('menus.index') }}" class="btn btn-outline-primary btn-pill">
             <i class="bi bi-plus-lg me-1"></i> Tambah Menu Lain
         </a>
     </div>

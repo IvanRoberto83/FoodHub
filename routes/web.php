@@ -74,7 +74,7 @@ Route::middleware('auth')->group(function () {
 });
 
 // ini bagian khusus untuk role admin coy
-Route::middleware(['auth'])
+Route::middleware(['auth','role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
@@ -92,7 +92,7 @@ Route::middleware(['auth'])
     });
 
 // ini bagian khusus untuk role owner restoran coy
-Route::middleware(['auth'])
+Route::middleware(['auth','role:owner'])
     ->prefix('owner')
     ->name('owner.')
     ->group(function () {

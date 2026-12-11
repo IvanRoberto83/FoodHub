@@ -2,7 +2,7 @@
 
 Platform pemesanan makanan online (food delivery marketplace) yang terinspirasi dari GoFood dan GrabFood. Dibangun dengan Laravel sebagai proyek mata kuliah **Pemrograman Web Lanjut**.
 
-> **Status:** sedang dikembangkan secara bertahap (stage by stage). Lihat bagian [Roadmap](#-roadmap).
+> **Status:** Sudah selesai dan bisa diakses di `https://foodhub-pwl.infinityfree.io/`.
 
 ## 📌 Tentang Proyek
 
@@ -45,13 +45,6 @@ Catatan desain:
 - Customer hanya dapat melihat pesanannya sendiri.
 - Pembuatan pesanan memakai database transaction.
 
-## ⚙️ Persyaratan
-
-- PHP 8.2 atau lebih baru
-- Composer
-- Node.js dan npm
-- MySQL atau MariaDB (contoh: XAMPP / Laragon)
-
 ## 🗺️ Roadmap
 
 - [x] Stage 1 – Project Setup & Architecture
@@ -64,7 +57,7 @@ Catatan desain:
 - [x] Stage 8 – Order Management (Status & Cancel)
 - [x] Stage 9 – Admin Dashboard (Categories, Menus, & Transactions)
 - [x] Stage 10 – UI/UX Enhancement (Green Fresh Style)
-- [ ] Stage 11 – Testing & Finalization
+- [x] Stage 11 – Testing & Finalization + Deploy
 
 ## 👤 Pengembang
 
